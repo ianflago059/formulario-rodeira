@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Montar sua Rodeira</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      background-color: #fdf8f3;
+      padding: 2rem;
+      max-width: 600px;
+      margin: auto;
+    }
+    h1 {
+      text-align: center;
+      color: #5e4033;
+    }
+    label {
+      display: block;
+      margin-top: 1rem;
+      font-weight: bold;
+    }
+    select, input {
+      width: 100%;
+      padding: 0.5rem;
+      margin-top: 0.5rem;
+      border: 1px solid #d9a273;
+      border-radius: 6px;
+    }
+    button {
+      margin-top: 2rem;
+      width: 100%;
+      background-color: #d9a273;
+      color: white;
+      padding: 1rem;
+      border: none;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h1>Monte sua Rodeira</h1>
+
+  <form id="form-rodeira">
+    <label for="massa">Escolha a massa:</label>
+    <select id="massa" required>
+      <option value="Amanteigada">Amanteigada</option>
+      <option value="Chocolate">Chocolate</option>
+    </select>
+
+    <label for="recheio">Escolha o recheio (ou selecione "Sem recheio"):</label>
+    <select id="recheio">
+      <option value="Sem recheio">Sem recheio</option>
+      <option value="Brigadeiro">Brigadeiro</option>
+      <option value="Brigadeiro Branco">Brigadeiro Branco</option>
+      <option value="Ameixa">Ameixa</option>
+      <option value="Castanha">Castanha</option>
+      <option value="Crocante">Crocante</option>
+      <option value="Abacaxi">Abacaxi</option>
+      <option value="Cupuaçu">Cupuaçu</option>
+      <option value="Bacuri">Bacuri</option>
+    </select>
+
+    <label for="cobertura">Escolha a cobertura:</label>
+    <select id="cobertura" required>
+      <option value="Brigadeiro">Brigadeiro</option>
+      <option value="Brigadeiro Branco">Brigadeiro Branco</option>
+      <option value="Ameixa">Ameixa</option>
+      <option value="Castanha">Castanha</option>
+      <option value="Crocante">Crocante</option>
+      <option value="Abacaxi">Abacaxi</option>
+      <option value="Cupuaçu">Cupuaçu</option>
+      <option value="Bacuri">Bacuri</option>
+    </select>
+
+    <label for="data">Data da retirada:</label>
+    <input type="date" id="data" required />
+
+    <button type="submit">Enviar pedido pelo WhatsApp</button>
+  </form>
+
+  <script>
+    const form = document.getElementById('form-rodeira');
+    form.addEventListener('submit', function(event) {
+      event.preventDefault();
+
+      const massa = document.getElementById('massa').value;
+      const recheio = document.getElementById('recheio').value;
+      const cobertura = document.getElementById('cobertura').value;
+      const data = document.getElementById('data').value;
+
+      const numero = '5586994356292';
+      const mensagem = `Olá! Gostaria de pedir uma rodeira com:\n\n🍰 Massa: ${massa}\n🎂 Recheio: ${recheio}\n🍫 Cobertura: ${cobertura}\n📅 Data da retirada: ${data}\n\nPoderiam me confirmar a disponibilidade?`;
+
+      const url = `https://wa.me/${numero}?text=${encodeURIComponent(mensagem)}`;
+      window.open(url, '_blank');
+    });
+  </script>
+</body>
+</html>
